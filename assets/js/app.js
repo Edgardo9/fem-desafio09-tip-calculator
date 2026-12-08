@@ -104,8 +104,13 @@ function calculateByCustom() {
   }
 }
 
+function resetCustom() {
+  inputCustomTip.value = '';
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   inputBill.addEventListener("change", (e) => {
+    resetCustom();
     validateInput(e, inputBill);
   });
 
@@ -118,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   numPeople.addEventListener("change", (e) => {
+    resetCustom();
     validateInput(e, numPeople);
   });
 
