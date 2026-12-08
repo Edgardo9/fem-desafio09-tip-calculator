@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Tip calculator app</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/app.js"></script>
+</head>
+
+<body>
+  <main class="main__container">
+    <div class="card">
+      <section class="bill-section">
+        <div class="bill__header">
+          <p>Bill</p>
+          <input name="bill" class="bill__input" type="text" value="0"/>
+        </div>
+        <div class="bill__selection">
+          <p>Select Tip %</p>
+          <div class="bill__butons">
+            <button class="bill__btn bill__btn--five" type="button">5%</button>
+            <button class="bill__btn bill__btn--ten" type="button">10%</button>
+            <button class="bill__btn bill__btn--fifteen" type="button">15%</button>
+            <button class="bill__btn bill__btn--twfive" type="button">25%</button>
+            <button class="bill__btn bill__btn--fifty" type="button">50%</button>
+            <input name="tip-custom" type="text" class="bill__btn bill__btn--custom" placeholder="Custom"/>
+          </div>
+        </div>
+        <div class="bill__people">
+          <div class="bill__titles-people">
+            <p>Number of People</p>
+            <span class="msg-err">can't be zero</span>
+          </div>
+          <input name="num-people" type="text" class="bill__people-input" value="0" />
+        </div>
+      </section>
+
+      <section class="amount-section">
+        <div class="group-section__amount">
+          <div class="tip__amount">
+            <div class="amount__group">
+              <p class="tip__amount-title">Tip Amount</p>
+              <p class="amount__person">/ person</p>
+            </div>
+            <p class="amount__value">$<span id="amount__value">0.00</span></p>
+          </div>
+          <div class="total__amount">
+            <div class="total__group">
+              <p class="tip__total-title">Total</p>
+              <p class="amount__person">/ person</p>
+            </div>
+            <p class="total__value">$<span id="total__value">0.00</span></p>
+          </div>
+        </div>
+        <button type="button" class="btn__reset">RESET</button>
+      </section>
+    </div>
+  </main>
+
+</body>
+
+</html>

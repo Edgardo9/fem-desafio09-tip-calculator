@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* outline: 1px solid red; */
+}
+
+:root {
+    --green-400: hsl(172, 67%, 45%);
+    --green-900: hsl(183, 100%, 15%);
+    --grey-500: hsl(186, 14%, 43%);
+    --grey-400: hsl(184, 14%, 56%);
+    --grey-200: hsl(185, 41%, 84%);
+    --grey-50: hsl(189, 47%, 97%);
+    --white: hsl(0, 100%, 100%);
+    --err-color: tomato;
+}
+
+body {
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    color: var(--grey-500);
+    font-size: clamp(.9rem, 4vw, 1.5rem);
+}
+
+.main__container {
+    min-inline-size: 100vw;
+    min-block-size: 100vh;
+    background-color: var(--grey-200);
+    background-image: url(../images/logo.svg);
+    background-repeat: no-repeat;
+    background-position: top 4rem center;
+    display: flex;
+    flex-direction: column;
+}
+
+.card {
+    inline-size: clamp(375px, 80vw, 950px);
+    padding: clamp(2rem, 9vw, 3rem);
+    margin-block-start: 10rem;
+    margin-inline: auto;
+    min-block-size: calc(100vh - 10rem);
+    background-color: var(--white);
+    border-radius: 20px 20px 0 0;
+    display: grid;
+    gap: 2rem;
+}
+
+.bill-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.bill__header, .bill__selection, .bill__people {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.bill__input, .bill__people-input {
+    inline-size: 100%;
+    block-size: 3rem;
+    background-repeat: no-repeat;
+    background-position: center left 1rem;
+    background-color: var(--grey-50);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    font-size: 1.5rem;
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--green-900);
+    text-align: right;
+}
+
+.bill__input {
+    background-image: url(../images/icon-dollar.svg);
+}
+
+.bill__people-input  {
+    background-image: url(../images/icon-person.svg);
+}
+
+.bill__butons {
+    inset-inline: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);    
+    gap: .5rem
+}
+
+.bill__btn {
+    inline-size: clamp(8.8rem, 30vw, 20rem);
+    block-size: clamp(3rem, 10vw, 4rem);
+    margin-inline: auto;
+    font-family: inherit;
+    border-radius: 5px;
+    border: none;
+    background-color: var(--green-900);
+    color: var(--grey-50);
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    font-weight: inherit;
+    transition: all .5s;
+}
+
+.bill__btn--custom {
+    background-color: var(--grey-50);
+    color: var(--grey-900);
+    text-align: center;
+    padding: 1rem;
+}
+
+.bill__btn--custom::placeholder {
+    color: var(--green-900)
+}
+
+.bill__btn--custom:focus,
+.bill__input:focus,
+.bill__people-input:focus {
+    outline-color: var(--green-400);
+}
+
+button.bill__btn:hover {
+    background-color: var(--green-400);
+    color: var(--green-900);
+}
+
+.bill__titles-people {
+    display: flex;
+    justify-content: space-between;
+}
+
+.amount-section {
+    inline-size: 100%;
+    background-color: var(--green-900);
+    border-radius: 20px;
+    padding: clamp(1.5rem, 6vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.group-section__amount {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tip__amount, .total__amount {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.amount__group, .total__group {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tip__amount-title, .tip__total-title {
+    color: var(--white);
+}
+
+.amount__person {
+    font-size: clamp(.8rem, 3vw, 1.1rem);
+}
+
+.amount__value, .total__value {
+    margin-block: auto;
+    font-size: 1.5rem;
+    color: var(--green-400);
+}
+
+.btn__reset {
+    block-size: clamp(3.2rem, 12vw, 3.5rem);
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: clamp(1.2rem, 6vw, 1.5rem);
+    border-radius: 5px;
+    border: none;
+    background-color: var(--grey-500);
+    cursor: pointer;
+    color: var(--green-900);
+    transition: all .5s;
+}
+
+.btn__reset:hover {
+    border: 3px solid var(--green-400);
+    background-color: var(--grey-200);
+}
+
+.btn__reset--completed {
+    background-color: var(--green-400);
+}
+
+.msg-err {
+    font-size: clamp(.9rem, 4vw, 1.2rem);
+    color: var(--err-color);
+    opacity: 0;
+}
+
+.input-err {
+    border: 1px solid var(--err-color);
+}
+
+
+@media screen and (min-width: 800px) {
+
+    body, .msg-err {
+        font-size: clamp(.9rem, 1.5vw, 1rem);
+    }
+
+    .card {
+        grid-template-columns: repeat(2, 1fr);
+        min-block-size: auto;
+        border-radius: 20px;
+    }
+
+    .bill__butons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bill__btn {
+        inline-size: 100%;
+    }
+
+    .amount__person {
+        font-size: inherit;
+    }
+}
